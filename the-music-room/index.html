@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071d78">
+  <meta name="description" content="A curated music video library with favorites and genre browsing.">
+  <title>The Music Room</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="disco.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.9a5.3 5.3 0 0 0-7.5 0L12 6.2l-1.3-1.3a5.3 5.3 0 0 0-7.5 7.5l1.3 1.3L12 21l7.5-7.3 1.3-1.3a5.3 5.3 0 0 0 0-7.5Z"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M7.5 3v4M16.5 3v4M3.5 10h17"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4.5 4.5"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7V5Z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="m5 5 10 7-10 7V5ZM19 5v14"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="m19 5-10 7 10 7V5ZM5 5v14"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 10-7 10S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><path d="M9 18V5l10-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to songs</a>
+  <div class="layout" id="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Music room navigation">
+      <a class="brand" href="#main" aria-label="The Music Room, home">
+        <span class="brand-mark"><span></span><span></span><span></span><span></span></span>
+        <span>THE MUSIC ROOM</span>
+      </a>
+
+      <div class="nav-caption">YOUR MUSIC ROOM</div>
+      <nav class="side-nav" aria-label="Library">
+        <button class="nav-item active" data-view="all" aria-current="page"><svg class="icon"><use href="#i-grid"/></svg><span>Home</span><span class="nav-count" id="sidebarCount">08</span></button>
+        <button class="nav-item" data-view="favorites"><svg class="icon"><use href="#i-heart"/></svg><span>Favorites</span></button>
+      </nav>
+
+      <div class="disco-record" aria-hidden="true"></div>
+
+      <div class="sidebar-bottom">
+        <div class="user-avatar">HC</div>
+        <div><strong>Hector's room</strong><span>Your music collection</span></div>
+      </div>
+    </aside>
+
+    <main class="main" id="main">
+      <div class="topbar">
+        <button class="icon-button mobile-menu" id="menuButton" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false"><svg class="icon"><use href="#i-menu"/></svg></button>
+        <div class="eyebrow top-greeting"><span class="sparkle">✳</span> The Music Room</div>
+      </div>
+
+      <div class="main-inner">
+        <section class="disco-stage" aria-labelledby="stageTitle">
+          <div class="mirror-ball" aria-hidden="true"></div>
+          <h1 id="stageTitle">The Music Room</h1>
+          <a class="stage-button" href="#searchInput">Find a song</a>
+        </section>
+
+        <section class="genre-gallery" aria-labelledby="genreHeading">
+          <div class="genre-heading">
+            <h2 id="genreHeading">Explore genres</h2>
+            <button type="button" data-genre="">All genres</button>
+          </div>
+          <div class="genre-grid">
+            <button type="button" data-genre="Rock" aria-pressed="false"><img src="disco/genre-0.webp" alt="" width="285" height="124"><span>Rock</span></button>
+            <button type="button" data-genre="Hip-Hop" aria-pressed="false"><img src="disco/genre-1.webp" alt="" width="285" height="124"><span>Hip-Hop</span></button>
+            <button type="button" data-genre="Country" aria-pressed="false"><img src="disco/genre-2.webp" alt="" width="285" height="124"><span>Country</span></button>
+            <button type="button" data-genre="Latin" aria-pressed="false"><img src="disco/genre-3.webp" alt="" width="285" height="124"><span>Latin</span></button>
+            <button type="button" data-genre="Jazz" aria-pressed="false"><img src="disco/genre-4.webp" alt="" width="285" height="124"><span>Jazz</span></button>
+            <button type="button" data-genre="Classical" aria-pressed="false"><img src="disco/genre-5.webp" alt="" width="285" height="124"><span>Classical</span></button>
+            <button type="button" data-genre="Electronic" aria-pressed="false"><img src="disco/genre-6.webp" alt="" width="285" height="124"><span>Electronic</span></button>
+            <button type="button" data-genre="R&amp;B" aria-pressed="false"><img src="disco/genre-7.webp" alt="" width="285" height="124"><span>R&amp;B</span></button>
+          </div>
+        </section>
+
+        <div class="library-heading">
+          <div><p class="eyebrow">THE GOOD STUFF</p><h2 id="listHeading" tabindex="-1">Music videos <span id="songCount">08</span></h2><p class="library-subtitle" id="listSubtitle">Browse the curated library.</p></div>
+          <span class="demo-label"><span></span> CURATED LIBRARY</span>
+        </div>
+
+        <div class="discover-box">
+          <form class="search-box" id="youtubeSearchForm" role="search">
+            <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+            <label class="sr-only" for="searchInput">Search music videos by song or artist</label>
+            <input id="searchInput" name="search_query" type="search" placeholder="Search by song or artist" autocomplete="off">
+            <button class="youtube-search" type="submit"><span aria-hidden="true">▶</span> Search</button>
+          </form>
+          <p class="discover-hint" id="youtubeStatus" aria-live="polite"></p>
+        </div>
+
+        <div class="list-head" aria-hidden="true"><span>TRACK</span><span>GENRE</span><span>SAVE</span></div>
+        <div class="song-list" id="songList" aria-live="polite"></div>
+      </div>
+    </main>
+
+    <aside class="drawer" id="drawer" aria-label="Song details" hidden>
+      <div class="drawer-header"><div><p class="eyebrow">A CLOSER LISTEN</p><h2>Music video</h2></div><button class="icon-button close-drawer" id="closeDrawer" aria-label="Close song details"><svg class="icon"><use href="#i-close"/></svg></button></div>
+      <div class="drawer-scroll youtube-drawer" id="youtubeDrawer" hidden>
+        <p class="eyebrow">PLAYING FROM YOUTUBE</p>
+        <div class="youtube-player-wrap"><iframe id="youtubePlayer" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+        <h3 id="youtubeTitle"></h3>
+        <p id="youtubeArtist"></p>
+        <button class="youtube-save" id="youtubeLike" type="button" aria-pressed="false"><svg class="icon"><use href="#i-heart"/></svg><span>Add to favorites</span></button>
+        <p class="youtube-note">Playback is provided by YouTube. Some videos may not allow playback in other apps.</p>
+        <a id="youtubeWatch" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">Open this video on YouTube</a>
+      </div>
+    </aside>
+  </div>
+  <div class="dance-floor" aria-hidden="true"></div>
+  <div class="mobile-backdrop" id="mobileBackdrop" hidden></div>
+</body>
+</html>
